@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameOS PRIME LAUNCHER.com | Lanzador de Videojuegos y Optimizador IA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron (Futurista) & Inter (Legibilidad) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#05060a',
+                            900: '#0b0e17',
+                            800: '#131826',
+                            700: '#1e263b',
+                        },
+                        neon: {
+                            cyan: '#00f3ff',
+                            green: '#00ff88',
+                            purple: '#9d4edd',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados mínimos para efectos de brillo y fondo de cuadrícula */
+        body {
+            background-color: #05060a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 243, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(157, 78, 221, 0.04) 1px, transparent 1px);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.25);
+        }
+        .glow-green {
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.25);
+        }
+        .glass-panel {
+            background: rgba(19, 24, 38, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* Barra de desplazamiento personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05060a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e263b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f3ff;
+        }
+    </style>
+</head>
+<body class="cyber-grid antialiased selection:bg-neon-cyan selection:text-space-950">
+
+    <!-- Notificación Toast Flotante (Reemplazo seguro de alert) -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-panel border-l-4 border-neon-green px-5 py-4 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm">
+            <i data-lucide="check-circle-2" class="w-6 h-6 text-neon-green shrink-0"></i>
+            <div>
+                <h4 id="toast-title" class="font-display font-bold text-sm text-white">Descarga Iniciada</h4>
+                <p id="toast-desc" class="text-xs text-slate-300 mt-0.5">Preparando instalador oficial...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación Superior -->
+    <header class="fixed top-0 w-full z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-cyan via-neon-purple to-neon-green p-[2px] group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-space-950 rounded-[10px] flex items-center justify-center">
+                            <i data-lucide="cpu" class="w-5 h-5 text-neon-cyan"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-black text-base sm:text-lg tracking-wider text-white leading-none">
+                            GameOS <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan to-neon-green">PRIME</span>
+                        </span>
+                        <span class="font-display text-[10px] tracking-[0.2em] text-slate-400">LAUNCHER.COM</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#caracteristicas" class="hover:text-neon-cyan transition-colors">Características</a>
+                    <a href="#descargar" class="hover:text-neon-green transition-colors">Descargas</a>
+                    <a href="#rendimiento" class="hover:text-neon-purple transition-colors">Simulador</a>
+                    <a href="#requisitos" class="hover:text-white transition-colors">Requisitos</a>
+                </nav>
+
+                <!-- Botón CTA Header + Menú Móvil -->
+                <div class="flex items-center gap-3">
+                    <a href="#descargar" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-display font-bold text-xs tracking-wider uppercase bg-gradient-to-r from-neon-cyan to-neon-green text-space-950 hover:opacity-90 transition-all shadow-lg shadow-neon-cyan/20 cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        Descargar
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl bg-space-800 text-slate-300 hover:text-white">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-space-900/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+            <a href="#caracteristicas" class="block py-2 text-slate-300 hover:text-neon-cyan font-medium">Características</a>
+            <a href="#descargar" class="block py-2 text-slate-300 hover:text-neon-green font-medium">Descargas</a>
+            <a href="#rendimiento" class="block py-2 text-slate-300 hover:text-neon-purple font-medium">Simulador</a>
+            <a href="#requisitos" class="block py-2 text-slate-300 hover:text-white font-medium">Requisitos</a>
+            <a href="#descargar" class="w-full mt-2 flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-display font-bold text-xs uppercase bg-gradient-to-r from-neon-cyan to-neon-green text-space-950">
+                <i data-lucide="download" class="w-4 h-4"></i> Ir a Descargas
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <!-- Luces Ambientales de Fondo -->
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-neon-purple/20 rounded-full blur-[128px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-neon-cyan/15 rounded-full blur-[128px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- Badge de versión -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border border-neon-cyan/30 text-xs font-medium text-neon-cyan mb-6">
+                    <span class="w-2 h-2 rounded-full bg-neon-green animate-ping"></span>
+                    <span>EXCLUSIVO PARA PC (WINDOWS 10/11 64-BIT) • v0.1.0</span>
+                </div>
+
+                <!-- Título Principal -->
+                <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-7xl tracking-tight text-white leading-[1.1] mb-6">
+                    TU LAUNCHER GAMING, <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan via-neon-green to-neon-purple">
+                        SIMPLE Y OPTIMIZADO.
+                    </span>
+                </h1>
+
+                <!-- Subtítulo -->
+                <p class="text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+                    Detecta tu hardware (incluido modo <strong class="text-neon-green font-semibold">Ryzen Vega</strong>), organiza tus juegos `.exe` y activa el <strong class="text-neon-cyan font-semibold">FPS Boost</strong> automático: plan de energía máximo, limpieza de RAM y prioridad alta.
+                </p>
+
+                <!-- Panel de Descarga Rápida (3 Espejos Oficiales) -->
+                <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-white/15 max-w-4xl mx-auto mb-16 shadow-2xl">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
+                        <span class="font-display text-xs font-bold tracking-wider text-neon-cyan uppercase flex items-center gap-2">
+                            <i data-lucide="monitor" class="w-4 h-4"></i>
+                            Descarga Rápida para PC (Windows 10/11 64-bit)
+                        </span>
+                        <span class="text-xs font-mono text-slate-400">v0.1.0 • GameOSPrime.exe</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <!-- Descarga Directa -->
+                        <button onclick="openMirror('own')" class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-gradient-to-r from-neon-cyan to-neon-green text-space-950 font-bold hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer glow-cyan">
+                            <i data-lucide="download-cloud" class="w-6 h-6"></i>
+                            <span class="font-display text-xs uppercase tracking-wider">Descarga Directa</span>
+                            <span class="text-[11px] font-medium opacity-80">Servidor Propio</span>
+                        </button>
+                        <!-- GitHub Releases -->
+                        <button onclick="openMirror('github')" class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-space-800 hover:bg-space-700 border border-white/15 text-white font-bold hover:border-neon-cyan/50 transition-all cursor-pointer">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="font-display text-xs uppercase tracking-wider">GitHub Releases</span>
+                            <span class="text-[11px] font-normal text-slate-400">Mirror Oficial</span>
+                        </button>
+                        <!-- Google Drive -->
+                        <button onclick="openMirror('google')" class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-space-800 hover:bg-space-700 border border-white/15 text-white font-bold hover:border-neon-green/50 transition-all cursor-pointer">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M8.1 4L2 14.5L5.2 20L11.3 9.5L8.1 4Z" fill="#00f3ff"/>
+                                <path d="M15.9 4H8.1L14.2 14.5H22L15.9 4Z" fill="#00ff88"/>
+                                <path d="M5.2 20H18.8L22 14.5H8.4L5.2 20Z" fill="#9d4edd"/>
+                            </svg>
+                            <span class="font-display text-xs uppercase tracking-wider">Google Drive</span>
+                            <span class="text-[11px] font-normal text-slate-400">Espejo Alternativo</span>
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-4">Libre de bloatware • Sin anuncios • Verifica el checksum SHA-256 en el <a href="#descargar" class="text-neon-cyan underline hover:text-white">Centro de Descargas</a></p>
+                </div>
+            </div>
+
+            <!-- VISTA PREVIA INTERACTIVA DEL LAUNCHER (MOCKUP FUNCIONAL) -->
+            <div class="max-w-6xl mx-auto animate-float">
+                <div class="rounded-3xl p-1.5 bg-gradient-to-b from-neon-cyan/40 via-neon-purple/30 to-space-800 shadow-2xl">
+                    <div class="bg-space-950 rounded-[22px] overflow-hidden border border-white/10">
+                        
+                        <!-- Barra Superior de Ventana del Launcher -->
+                        <div class="bg-space-900/90 px-4 sm:px-6 py-3.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <div class="flex gap-1.5">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                                </div>
+                                <span class="text-xs font-display font-bold tracking-wider text-slate-400 ml-2">GAMEOS PRIME HUD // SESIÓN ACTIVA</span>
+                            </div>
+
+                            <!-- Telemetría en Tiempo Real -->
+                            <div class="flex items-center gap-4 sm:gap-6 text-xs font-mono">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-slate-400">FPS:</span>
+                                    <span id="hud-fps" class="text-neon-green font-bold text-sm">165</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-slate-400">GPU:</span>
+                                    <span id="hud-gpu" class="text-neon-cyan font-bold">58°C</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-slate-400">CPU:</span>
+                                    <span id="hud-cpu" class="text-neon-purple font-bold">51°C</span>
+                                </div>
+                            </div>
+
+                            <!-- Selector de Modo de Energía Interactivo -->
+                            <div class="flex items-center gap-1 bg-space-950 p-1 rounded-xl border border-white/10">
+                                <button onclick="setLauncherMode('eco')" id="mode-eco" class="launcher-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition-all cursor-pointer">ECO</button>
+                                <button onclick="setLauncherMode('balanced')" id="mode-balanced" class="launcher-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition-all cursor-pointer">EQUILIBRADO</button>
+                                <button onclick="setLauncherMode('prime')" id="mode-prime" class="launcher-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-neon-green text-space-950 transition-all cursor-pointer">PRIME BOOST</button>
+                            </div>
+                        </div>
+
+                        <!-- Cuerpo del Mockup Interactivo -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[420px]">
+                            <!-- Sidebar de Tiendas -->
+                            <div class="lg:col-span-3 bg-space-900/50 border-b lg:border-b-0 lg:border-r border-white/10 p-4 flex lg:flex-col justify-between gap-4 overflow-x-auto">
+                                <div class="flex lg:flex-col gap-2 min-w-max">
+                                    <div class="text-[10px] font-display uppercase tracking-widest text-slate-500 px-3 mb-1 hidden lg:block">Bibliotecas Sincronizadas</div>
+                                    <button onclick="filterMockupGames('all')" class="mockup-filter active flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-space-800 text-white text-xs font-semibold cursor-pointer">
+                                        <span class="flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4 text-neon-cyan"></i> Todos los Juegos</span>
+                                        <span class="bg-space-950 px-2 py-0.5 rounded-md text-[10px] text-neon-cyan">4</span>
+                                    </button>
+                                    <button onclick="filterMockupGames('Steam')" class="mockup-filter flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl hover:bg-space-800/60 text-slate-400 text-xs font-medium cursor-pointer">
+                                        <span class="flex items-center gap-2"><i data-lucide="disc" class="w-4 h-4"></i> Steam</span>
+                                        <span class="text-[10px]">2</span>
+                                    </button>
+                                    <button onclick="filterMockupGames('Epic')" class="mockup-filter flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl hover:bg-space-800/60 text-slate-400 text-xs font-medium cursor-pointer">
+                                        <span class="flex items-center gap-2"><i data-lucide="hexagon" class="w-4 h-4"></i> Epic Games</span>
+                                        <span class="text-[10px]">1</span>
+                                    </button>
+                                    <button onclick="filterMockupGames('Xbox')" class="mockup-filter flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl hover:bg-space-800/60 text-slate-400 text-xs font-medium cursor-pointer">
+                                        <span class="flex items-center gap-2"><i data-lucide="box" class="w-4 h-4"></i> Xbox / GOG</span>
+                                        <span class="text-[10px]">1</span>
+                                    </button>
+                                </div>
+
+                                <!-- Estado de RAM Liberada -->
+                                <div class="hidden lg:block p-3.5 rounded-2xl bg-space-950/80 border border-neon-green/20">
+                                    <div class="flex items-center justify-between text-xs mb-1.5">
+                                        <span class="text-slate-400">RAM Optimizada</span>
+                                        <span id="hud-ram" class="text-neon-green font-bold">4.2 GB Libres</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-space-800 rounded-full overflow-hidden">
+                                        <div id="hud-ram-bar" class="h-full bg-gradient-to-r from-neon-cyan to-neon-green w-[82%] transition-all duration-500"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Catálogo de Juegos del Mockup -->
+                            <div class="lg:col-span-9 p-5 sm:p-6 bg-gradient-to-br from-space-950 via-space-900/40 to-space-950">
+                                <div class="flex items-center justify-between mb-5">
+                                    <div>
+                                        <h3 class="font-display font-bold text-base sm:text-lg text-white">Lanzamiento Rápido IA</h3>
+                                        <p class="text-xs text-slate-400">Haz clic en cualquier título para simular ejecución con perfil optimizado</p>
+                                    </div>
+                                    <span id="active-profile-badge" class="px-3 py-1 rounded-lg bg-neon-green/10 border border-neon-green/30 text-neon-green text-xs font-mono font-bold">
+                                        PERFIL: OVERCLOCK SEGURO + IA
+                                    </span>
+                                </div>
+
+                                <div id="mockup-games-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <!-- Tarjeta Juego 1 -->
+                                    <div data-store="Steam" class="game-card group relative rounded-2xl bg-space-800/70 border border-white/10 hover:border-neon-cyan/50 p-4 transition-all flex items-center justify-between gap-4">
+                                        <div class="flex items-center gap-3.5">
+                                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-700 flex items-center justify-center shrink-0 font-display font-black text-lg text-white shadow-lg">
+                                                CP77
+                                            </div>
+                                            <div>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-space-950 text-neon-cyan">Steam</span>
+                                                <h4 class="font-bold text-sm text-white mt-1">Cyber-Runner 2099</h4>
+                                                <p class="text-xs text-neon-green font-mono mt-0.5">Est. 142 FPS • Latencia 4.1ms</p>
+                                            </div>
+                                        </div>
+                                        <button onclick="launchGameDemo('Cyber-Runner 2099')" class="p-3 rounded-xl bg-neon-cyan text-space-950 hover:scale-105 transition-transform cursor-pointer" title="Jugar Ahora">
+                                            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Tarjeta Juego 2 -->
+                                    <div data-store="Epic" class="game-card group relative rounded-2xl bg-space-800/70 border border-white/10 hover:border-neon-purple/50 p-4 transition-all flex items-center justify-between gap-4">
+                                        <div class="flex items-center gap-3.5">
+                                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center shrink-0 font-display font-black text-lg text-white shadow-lg">
+                                                APEX
+                                            </div>
+                                            <div>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-space-950 text-neon-purple">Epic Games</span>
+                                                <h4 class="font-bold text-sm text-white mt-1">Aether Arena Competitive</h4>
+                                                <p class="text-xs text-neon-green font-mono mt-0.5">Est. 240 FPS • Latencia 2.8ms</p>
+                                            </div>
+                                        </div>
+                                        <button onclick="launchGameDemo('Aether Arena Competitive')" class="p-3 rounded-xl bg-neon-purple text-white hover:scale-105 transition-transform cursor-pointer" title="Jugar Ahora">
+                                            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Tarjeta Juego 3 -->
+                                    <div data-store="Xbox" class="game-card group relative rounded-2xl bg-space-800/70 border border-white/10 hover:border-neon-green/50 p-4 transition-all flex items-center justify-between gap-4">
+                                        <div class="flex items-center gap-3.5">
+                                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-800 flex items-center justify-center shrink-0 font-display font-black text-lg text-white shadow-lg">
+                                                STAR
+                                            </div>
+                                            <div>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-space-950 text-neon-green">Xbox / GOG</span>
+                                                <h4 class="font-bold text-sm text-white mt-1">Starbound Odyssey</h4>
+                                                <p class="text-xs text-neon-green font-mono mt-0.5">Est. 118 FPS • DLSS/FSR Auto</p>
+                                            </div>
+                                        </div>
+                                        <button onclick="launchGameDemo('Starbound Odyssey')" class="p-3 rounded-xl bg-neon-green text-space-950 hover:scale-105 transition-transform cursor-pointer" title="Jugar Ahora">
+                                            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Tarjeta Juego 4 -->
+                                    <div data-store="Steam" class="game-card group relative rounded-2xl bg-space-800/70 border border-white/10 hover:border-neon-cyan/50 p-4 transition-all flex items-center justify-between gap-4">
+                                        <div class="flex items-center gap-3.5">
+                                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500 to-red-700 flex items-center justify-center shrink-0 font-display font-black text-lg text-white shadow-lg">
+                                                VAL
+                                            </div>
+                                            <div>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-space-950 text-neon-cyan">Steam</span>
+                                                <h4 class="font-bold text-sm text-white mt-1">Valkyrie Protocol</h4>
+                                                <p class="text-xs text-neon-green font-mono mt-0.5">Est. 195 FPS • 0% Stuttering</p>
+                                            </div>
+                                        </div>
+                                        <button onclick="launchGameDemo('Valkyrie Protocol')" class="p-3 rounded-xl bg-neon-cyan text-space-950 hover:scale-105 transition-transform cursor-pointer" title="Jugar Ahora">
+                                            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE BIBLIOTECA UNIFICADA -->
+    <section id="biblioteca" class="py-16 border-y border-white/5 bg-space-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="font-display text-xs uppercase tracking-[0.25em] text-slate-400 mb-8">
+                INTEGRACIÓN NATIVA CON TODOS TUS LANZADORES Y CONSOLAS PORTÁTILES
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div class="glass-panel py-4 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-slate-300 hover:text-neon-cyan hover:border-neon-cyan/40 transition-all">
+                    <i data-lucide="disc" class="w-5 h-5"></i>
+                    <span class="font-display font-bold text-sm">STEAM</span>
+                </div>
+                <div class="glass-panel py-4 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-slate-300 hover:text-white hover:border-white/40 transition-all">
+                    <i data-lucide="hexagon" class="w-5 h-5"></i>
+                    <span class="font-display font-bold text-sm">EPIC GAMES</span>
+                </div>
+                <div class="glass-panel py-4 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-slate-300 hover:text-neon-purple hover:border-neon-purple/40 transition-all">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    <span class="font-display font-bold text-sm">GOG GALAXY</span>
+                </div>
+                <div class="glass-panel py-4 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-slate-300 hover:text-neon-green hover:border-neon-green/40 transition-all">
+                    <i data-lucide="box" class="w-5 h-5"></i>
+                    <span class="font-display font-bold text-sm">XBOX PC</span>
+                </div>
+                <div class="glass-panel py-4 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-slate-300 hover:text-neon-cyan hover:border-neon-cyan/40 transition-all">
+                    <i data-lucide="shield" class="w-5 h-5"></i>
+                    <span class="font-display font-bold text-sm">BATTLE.NET</span>
+                </div>
+                <div class="glass-panel py-4 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-slate-300 hover:text-neon-purple hover:border-neon-purple/40 transition-all">
+                    <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                    <span class="font-display font-bold text-sm">EMULADORES</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CARACTERÍSTICAS CLAVE -->
+    <section id="caracteristicas" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-neon-cyan font-display text-xs font-bold tracking-[0.2em] uppercase">FUNCIONES REALES v0.1.0</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white mt-3 mb-4">
+                    Todo lo que necesitas antes de jugar
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    Sin promesas falsas ni bloatware. GameOS Prime está hecho en Python para ser ligero, directo y transparente con tu PC.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Feature 1 -->
+                <div class="glass-panel p-8 rounded-3xl hover:border-neon-cyan/40 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-neon-cyan/10 border border-neon-cyan/30 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="cpu" class="w-7 h-7 text-neon-cyan"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Detección de PC y Modo Ryzen Vega</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Identifica tu procesador, tarjeta de video, memoria RAM y versión de Windows al instante. Si usas gráficos integrados AMD Ryzen Vega, te muestra recomendaciones específicas.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i> Resalta automáticamente la marca de tu GPU (NVIDIA, AMD o Intel)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i> Consejos de memoria UMA Frame Buffer para Ryzen Vega</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-panel p-8 rounded-3xl hover:border-neon-green/40 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-neon-green/10 border border-neon-green/30 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="zap" class="w-7 h-7 text-neon-green"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">FPS Boost y Limpieza de RAM</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Al abrir un juego desde tu biblioteca, cambia el plan de energía de Windows a máximo rendimiento, limpia la RAM y sube la prioridad del proceso. Al cerrar el juego, restaura tu plan anterior.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-neon-green"></i> Botón de limpieza rápida de RAM con un clic</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-neon-green"></i> Sin alterar archivos de tus juegos</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-panel p-8 rounded-3xl hover:border-neon-purple/40 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-neon-purple/10 border border-neon-purple/30 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="sliders" class="w-7 h-7 text-neon-purple"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">MSI Afterburner y Guía VSync</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Abre MSI Afterburner directamente desde el launcher o aplica cualquiera de tus perfiles guardados (1 al 5) antes de iniciar partida.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-neon-purple"></i> Guía rápida de dónde ajustar VSync en NVIDIA, AMD e Intel</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-neon-purple"></i> Aviso claro si MSI Afterburner no está instalado</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-panel p-8 rounded-3xl hover:border-neon-cyan/40 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-neon-cyan/10 border border-neon-cyan/30 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="folder-heart" class="w-7 h-7 text-neon-cyan"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Biblioteca Local y Soporte en Español</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Agrega tus archivos `.exe`, `.bat` o `.lnk` y ábrelos con doble clic o el botón JUGAR. Tus ajustes se guardan localmente en `%APPDATA%\GameOSPrime\settings.json`.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i> Acceso directo a drivers oficiales (NVIDIA, AMD, Intel)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i> Soporte directo: soporte.gameosprime@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMULADOR INTERACTIVO DE RENDIMIENTO (MODO NORMAL VS PRIME) -->
+    <section id="rendimiento" class="py-24 bg-space-900/60 border-y border-white/10 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna Izquierda: Explicación y Controles -->
+                <div class="lg:col-span-5">
+                    <span class="text-neon-green font-display text-xs font-bold tracking-[0.2em] uppercase">BENCHMARK INTERACTIVO EN VIVO</span>
+                    <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-3 mb-5">
+                        Comprueba el poder de <span class="text-neon-green">GameOS Prime</span>
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
+                        Alterna entre el sistema operativo estándar saturado de procesos y nuestro motor <strong>Prime Kernel Boost</strong> para observar la estabilización del frametime y el salto inmediato de fotogramas.
+                    </p>
+
+                    <!-- Selector de Juego para Benchmark -->
+                    <div class="mb-6">
+                        <label class="block text-xs font-display uppercase tracking-wider text-slate-400 mb-2">Escenario de Prueba (1440p Ultra):</label>
+                        <select id="benchmark-game-select" onchange="updateBenchmark()" class="w-full bg-space-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-neon-cyan">
+                            <option value="cyber">Cyber-Runner 2099 (Ray Tracing Alto)</option>
+                            <option value="competitive">Aether Arena (Competitivo eSports)</option>
+                            <option value="openworld">Starbound Odyssey (Mundo Abierto)</option>
+                        </select>
+                    </div>
+
+                    <!-- Switch Interactivo Gigante -->
+                    <div class="p-5 rounded-2xl bg-space-950 border border-white/10 flex items-center justify-between gap-4">
+                        <div>
+                            <div id="sim-status-label" class="font-display font-bold text-base text-neon-green">MODO GAMEOS PRIME: ACTIVO</div>
+                            <div id="sim-status-sub" class="text-xs text-slate-400 mt-0.5">48 procesos suspendidos • Prioridad CPU Alta</div>
+                        </div>
+                        <button id="prime-toggle-btn" onclick="togglePrimeSimulator()" class="relative inline-flex h-9 w-16 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-neon-green transition-colors duration-300 ease-in-out focus:outline-none">
+                            <span id="prime-toggle-knob" class="pointer-events-none inline-block h-8 w-8 transform rounded-full bg-space-950 shadow-lg ring-0 transition duration-300 ease-in-out translate-x-7"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Visualizador Gráfico y Canvas de Fluidez -->
+                <div class="lg:col-span-7">
+                    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/15 shadow-2xl">
+                        <!-- Métricas Superiores -->
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="bg-space-950/90 p-4 rounded-2xl border border-white/5">
+                                <span class="text-xs text-slate-400 block">FPS PROMEDIO</span>
+                                <div class="flex items-baseline gap-2 mt-1">
+                                    <span id="sim-fps-val" class="font-display font-black text-3xl sm:text-4xl text-neon-green">158</span>
+                                    <span id="sim-fps-diff" class="text-xs font-bold text-neon-green">+38%</span>
+                                </div>
+                            </div>
+                            <div class="bg-space-950/90 p-4 rounded-2xl border border-white/5">
+                                <span class="text-xs text-slate-400 block">1% LOW FPS</span>
+                                <div class="flex items-baseline gap-2 mt-1">
+                                    <span id="sim-low-val" class="font-display font-black text-3xl sm:text-4xl text-neon-cyan">134</span>
+                                </div>
+                            </div>
+                            <div class="bg-space-950/90 p-4 rounded-2xl border border-white/5">
+                                <span class="text-xs text-slate-400 block">LATENCIA (ms)</span>
+                                <div class="flex items-baseline gap-2 mt-1">
+                                    <span id="sim-lat-val" class="font-display font-black text-3xl sm:text-4xl text-neon-purple">6.2</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Barras Comparativas -->
+                        <div class="space-y-3 mb-6">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-neon-green font-display font-bold">GameOS PRIME</span>
+                                    <span id="bar-prime-label" class="font-mono text-neon-green">158 FPS</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-space-950 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-neon-cyan to-neon-green w-[92%] rounded-full"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400 font-display font-bold">Sistema Normal</span>
+                                    <span id="bar-normal-label" class="font-mono text-slate-400">114 FPS</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-space-950 rounded-full overflow-hidden">
+                                    <div class="h-full bg-slate-600 w-[64%] rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Canvas de Frametime en Vivo -->
+                        <div class="bg-space-950/90 rounded-2xl border border-white/10 p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-2 text-xs font-mono text-slate-300">
+                                    <span id="canvas-indicator-dot" class="w-2 h-2 rounded-full bg-neon-green"></span>
+                                    <span id="canvas-indicator-text">FRAMETIME ESTABLE (6.3ms) — SIN STUTTERING</span>
+                                </div>
+                            </div>
+                            <div class="relative w-full h-40">
+                                <canvas id="frametime-canvas" class="w-full h-full block"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CENTRO DE DESCARGAS Y REQUISITOS -->
+    <section id="descargar" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-neon-green font-display text-xs font-bold tracking-[0.2em] uppercase">DISTRIBUCIÓN OFICIAL • PC WINDOWS 10/11</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white mt-3 mb-4">
+                    Centro de Descargas
+                </h2>
+                <p class="text-slate-400 text-base">
+                    Elige el servidor que prefieras para descargar el instalador de <strong>GameOS PRIME LAUNCHER</strong>. Todos los espejos contienen el mismo binario verificado.
+                </p>
+            </div>
+
+            <!-- Información Técnica y Checksum SHA-256 -->
+            <div class="max-w-5xl mx-auto glass-panel rounded-3xl p-6 sm:p-8 border border-neon-cyan/25 mb-10">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 pb-6 border-b border-white/10 text-center sm:text-left">
+                    <div>
+                        <span class="text-[11px] font-display uppercase tracking-wider text-slate-400 block">Versión Actual</span>
+                        <span class="font-mono font-bold text-lg text-neon-green">v0.1.0</span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-display uppercase tracking-wider text-slate-400 block">Archivo</span>
+                        <span class="font-mono font-bold text-lg text-white">GameOSPrime.exe</span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-display uppercase tracking-wider text-slate-400 block">Arquitectura</span>
+                        <span class="font-mono font-bold text-lg text-neon-cyan">Windows x64</span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-display uppercase tracking-wider text-slate-400 block">Soporte</span>
+                        <a href="mailto:soporte.gameosprime@gmail.com" class="font-mono font-bold text-xs text-neon-green hover:underline">soporte.gameosprime@gmail.com</a>
+                    </div>
+                </div>
+
+                <!-- Checksum SHA-256 con botón de copiar -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-space-950/90 p-4 rounded-2xl border border-white/10">
+                    <div class="min-w-0 w-full">
+                        <span class="text-[11px] font-display uppercase tracking-wider text-slate-400 block mb-1">Checksum SHA-256 (Verificación de Integridad)</span>
+                        <code id="sha256-hash" class="text-xs sm:text-sm font-mono text-neon-cyan break-all">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code>
+                    </div>
+                    <button onclick="copySha256()" class="shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-space-800 hover:bg-space-700 text-white text-xs font-display font-bold border border-white/15 transition-all cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4 text-neon-green"></i>
+                        Copiar Hash
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3 Tarjetas de Descarga (Servidor Propio, GitHub Releases, Google Drive) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-20">
+                <!-- Tarjeta 1: Servidor Propio -->
+                <div class="relative rounded-3xl p-[2px] bg-gradient-to-b from-neon-cyan to-neon-green shadow-xl flex flex-col">
+                    <div class="bg-space-950 rounded-[22px] p-6 h-full flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-neon-cyan/10 border border-neon-cyan/30 flex items-center justify-center">
+                                    <i data-lucide="server" class="w-6 h-6 text-neon-cyan"></i>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-neon-green/15 text-neon-green font-display text-[10px] font-bold border border-neon-green/30">RECOMENDADO</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2">Servidor Propio</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                                Descarga directa desde nuestra infraestructura CDN de alta velocidad, sin esperas ni redirecciones.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <button onclick="openMirror('own')" class="w-full py-3.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-neon-cyan to-neon-green text-space-950 hover:opacity-95 transition-all cursor-pointer flex items-center justify-center gap-2">
+                                <i data-lucide="download" class="w-4 h-4"></i> Descargar Directo
+                            </button>
+                            <button onclick="copyMirrorUrl('own')" class="w-full py-2.5 rounded-xl font-mono text-[11px] bg-space-900 hover:bg-space-800 text-slate-300 border border-white/10 transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                                <i data-lucide="link" class="w-3.5 h-3.5"></i> Copiar enlace
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: GitHub Releases -->
+                <div class="glass-panel rounded-3xl p-6 border border-white/10 hover:border-neon-cyan/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-space-800 border border-white/15 flex items-center justify-center text-white">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-space-800 text-slate-300 font-display text-[10px] font-bold">CÓDIGO / RELEASES</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">GitHub Releases</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                            Accede a la compilación oficial, notas de versión detalladas y reportes de errores en nuestro repositorio de GitHub.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <button onclick="openMirror('github')" class="w-full py-3.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-space-800 hover:bg-space-700 text-white border border-white/15 transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <i data-lucide="external-link" class="w-4 h-4 text-neon-cyan"></i> Ir a GitHub
+                        </button>
+                        <button onclick="copyMirrorUrl('github')" class="w-full py-2.5 rounded-xl font-mono text-[11px] bg-space-900 hover:bg-space-800 text-slate-300 border border-white/10 transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                            <i data-lucide="link" class="w-3.5 h-3.5"></i> Copiar enlace
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Google Drive -->
+                <div class="glass-panel rounded-3xl p-6 border border-white/10 hover:border-neon-green/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-space-800 border border-white/15 flex items-center justify-center">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M8.1 4L2 14.5L5.2 20L11.3 9.5L8.1 4Z" fill="#00f3ff"/>
+                                    <path d="M15.9 4H8.1L14.2 14.5H22L15.9 4Z" fill="#00ff88"/>
+                                    <path d="M5.2 20H18.8L22 14.5H8.4L5.2 20Z" fill="#9d4edd"/>
+                                </svg>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-space-800 text-slate-300 font-display text-[10px] font-bold">MIRROR ALTERNATIVO</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Google Drive</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                            Ideal si tienes restricciones de red o prefieres descargar el instalador de respaldo desde la nube de Google.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <button onclick="openMirror('google')" class="w-full py-3.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-space-800 hover:bg-space-700 text-white border border-white/15 transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <i data-lucide="external-link" class="w-4 h-4 text-neon-green"></i> Abrir en Drive
+                        </button>
+                        <button onclick="copyMirrorUrl('google')" class="w-full py-2.5 rounded-xl font-mono text-[11px] bg-space-900 hover:bg-space-800 text-slate-300 border border-white/10 transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                            <i data-lucide="link" class="w-3.5 h-3.5"></i> Copiar enlace
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de Requisitos del Sistema -->
+            <div id="requisitos" class="max-w-5xl mx-auto glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 scroll-mt-24">
+                <h3 class="font-display font-bold text-lg sm:text-xl text-white mb-6 flex items-center gap-2.5">
+                    <i data-lucide="server" class="w-5 h-5 text-neon-cyan"></i>
+                    Requisitos del Sistema para PC (Ultra Ligero)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                    <div class="bg-space-950/70 p-5 rounded-2xl border border-white/5">
+                        <div class="font-display font-bold text-xs text-slate-400 uppercase tracking-wider mb-3">Mínimos</div>
+                        <ul class="space-y-2 text-slate-300">
+                            <li><strong class="text-white">SO:</strong> Windows 10 (64-bit) versión 1909 o superior</li>
+                            <li><strong class="text-white">Procesador:</strong> Intel Core i3 / AMD Ryzen 3 o superior</li>
+                            <li><strong class="text-white">Memoria RAM:</strong> 4 GB (Consumo del launcher: &lt; 45 MB en juego)</li>
+                            <li><strong class="text-white">Almacenamiento:</strong> 250 MB de espacio disponible</li>
+                        </ul>
+                    </div>
+                    <div class="bg-space-950/70 p-5 rounded-2xl border border-neon-cyan/20">
+                        <div class="font-display font-bold text-xs text-neon-cyan uppercase tracking-wider mb-3">Recomendados para IA Boost</div>
+                        <ul class="space-y-2 text-slate-300">
+                            <li><strong class="text-white">SO:</strong> Windows 11 23H2+ (64-bit)</li>
+                            <li><strong class="text-white">Procesador:</strong> Intel Core i5/i7/i9 o AMD Ryzen 5/7/9</li>
+                            <li><strong class="text-white">Gráficos:</strong> GPU compatible con DirectX 12 / Vulkan 1.3</li>
+                            <li><strong class="text-white">Almacenamiento:</strong> SSD NVMe recomendado para caché instantánea</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER COMPLETO -->
+    <footer class="bg-space-950 border-t border-white/10 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+                <!-- Marca -->
+                <div class="lg:col-span-2">
+                    <a href="#" class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-neon-cyan to-neon-green flex items-center justify-center">
+                            <i data-lucide="cpu" class="w-5 h-5 text-space-950"></i>
+                        </div>
+                        <span class="font-display font-black text-lg text-white">
+                            GameOS <span class="text-neon-cyan">PRIME</span> LAUNCHER.com
+                        </span>
+                    </a>
+                    <p class="text-sm text-slate-400 max-w-sm leading-relaxed mb-6">
+                        La plataforma definitiva de gestión de videojuegos y aceleración de hardware para entusiastas de PC, Steam Deck y consolas portátiles.
+                    </p>
+                    <!-- Redes Sociales -->
+                    <div class="flex items-center gap-3">
+                        <a href="#discord" onclick="showToast('Comunidad Discord', 'Abriendo invitación oficial a discord.gg/gameosprime')" class="p-2.5 rounded-xl bg-space-900 border border-white/10 text-slate-400 hover:text-neon-cyan hover:border-neon-cyan/40 transition-all" aria-label="Discord">
+                            <i data-lucide="message-square" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#twitter" onclick="showToast('X / Twitter', 'Siguiendo @GameOSPrime')" class="p-2.5 rounded-xl bg-space-900 border border-white/10 text-slate-400 hover:text-neon-cyan hover:border-neon-cyan/40 transition-all" aria-label="Twitter">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#youtube" onclick="showToast('Canal Oficial', 'Abriendo benchmarks en YouTube')" class="p-2.5 rounded-xl bg-space-900 border border-white/10 text-slate-400 hover:text-neon-green hover:border-neon-green/40 transition-all" aria-label="YouTube">
+                            <i data-lucide="youtube" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#github" onclick="showToast('Plugins Open Source', 'Explorando SDK de temas y plugins')" class="p-2.5 rounded-xl bg-space-900 border border-white/10 text-slate-400 hover:text-neon-purple hover:border-neon-purple/40 transition-all" aria-label="GitHub">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Enlaces Producto -->
+                <div>
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">Producto</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#caracteristicas" class="hover:text-neon-cyan transition-colors">Características</a></li>
+                        <li><a href="#rendimiento" class="hover:text-neon-cyan transition-colors">Game Boost AI</a></li>
+                        <li><a href="#biblioteca" class="hover:text-neon-cyan transition-colors">Tiendas Soportadas</a></li>
+                        <li><a href="#descargar" class="hover:text-neon-cyan transition-colors">Planes y Precios</a></li>
+                    </ul>
+                </div>
+
+                <!-- Enlaces Recursos -->
+                <div>
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">Recursos</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#descargar" class="hover:text-neon-green transition-colors">Notas de Versión v4.2</a></li>
+                        <li><a href="#descargar" class="hover:text-neon-green transition-colors">SDK para Creadores de Temas</a></li>
+                        <li><a href="#descargar" class="hover:text-neon-green transition-colors">Guía de Optimización</a></li>
+                        <li><a href="#descargar" class="hover:text-neon-green transition-colors">Estado de Servidores Cloud</a></li>
+                    </ul>
+                </div>
+
+                <!-- Enlaces Legales -->
+                <div>
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">Soporte y Legal</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="mailto:soporte.gameosprime@gmail.com" class="hover:text-neon-green transition-colors">soporte.gameosprime@gmail.com</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Términos de Servicio</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Política de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Aviso SmartScreen Windows</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 GameOS PRIME LAUNCHER.com. Todos los derechos reservados.</p>
+                <p>Steam, Epic Games, GOG y Xbox son marcas registradas de sus respectivos propietarios.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica Interactiva en JavaScript -->
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        // 1. Menú Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 2. Sistema de Notificaciones Toast
+        let toastTimeout;
+        function showToast(title, desc) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-desc').textContent = desc;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4000);
+        }
+
+        // =========================================================================
+        // 3. CONFIGURACIÓN DE ENLACES DE DESCARGA (REEMPLAZA AQUÍ TUS URLs REALES)
+        // =========================================================================
+        const DOWNLOAD_LINKS = {
+            own: 'https://gameosprimelauncher.com/downloads/GameOSPrime.exe',
+            github: 'https://github.com/tu-usuario/gameos-prime-launcher/releases/latest',
+            google: 'https://drive.google.com/file/d/REEMPLAZAR_CON_TU_ID_DE_ARCHIVO/view?usp=sharing'
+        };
+
+        const MIRROR_LABELS = {
+            own: 'Servidor Propio',
+            github: 'GitHub Releases',
+            google: 'Google Drive'
+        };
+
+        // Abre el enlace de descarga en una nueva pestaña y muestra aviso
+        function openMirror(mirrorKey) {
+            const url = DOWNLOAD_LINKS[mirrorKey];
+            const label = MIRROR_LABELS[mirrorKey];
+            showToast(`Abriendo ${label}`, 'Enlace listo. Recuerda reemplazar la URL real en DOWNLOAD_LINKS.');
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // Función auxiliar compatible con iFrames para copiar texto al portapapeles
+        function copyToClipboard(text, successTitle, successDesc) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successTitle, successDesc);
+            } catch (err) {
+                showToast('Error al copiar', 'No se pudo copiar automáticamente.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function copyMirrorUrl(mirrorKey) {
+            const url = DOWNLOAD_LINKS[mirrorKey];
+            const label = MIRROR_LABELS[mirrorKey];
+            copyToClipboard(url, `Enlace copiado (${label})`, url);
+        }
+
+        function copySha256() {
+            const hash = document.getElementById('sha256-hash').textContent.trim();
+            copyToClipboard(hash, 'Hash SHA-256 copiado', 'Ya puedes verificar la integridad del instalador.');
+        }
+
+        // 4. Interactividad del Mockup del Launcher
+        function setLauncherMode(mode) {
+            document.querySelectorAll('.launcher-mode-btn').forEach(btn => {
+                btn.classList.remove('bg-neon-green', 'bg-neon-cyan', 'bg-amber-400', 'text-space-950');
+                btn.classList.add('text-slate-400');
+            });
+
+            const fpsEl = document.getElementById('hud-fps');
+            const gpuEl = document.getElementById('hud-gpu');
+            const cpuEl = document.getElementById('hud-cpu');
+            const ramEl = document.getElementById('hud-ram');
+            const ramBar = document.getElementById('hud-ram-bar');
+            const badge = document.getElementById('active-profile-badge');
+            const btn = document.getElementById(`mode-${mode}`);
+
+            btn.classList.remove('text-slate-400');
+            btn.classList.add('text-space-950');
+
+            if (mode === 'eco') {
+                btn.classList.add('bg-amber-400');
+                fpsEl.textContent = '60';
+                gpuEl.textContent = '44°C';
+                cpuEl.textContent = '41°C';
+                ramEl.textContent = '2.8 GB Libres';
+                ramBar.style.width = '55%';
+                badge.textContent = 'PERFIL: AHORRO DE BATERÍA';
+            } else if (mode === 'balanced') {
+                btn.classList.add('bg-neon-cyan');
+                fpsEl.textContent = '120';
+                gpuEl.textContent = '54°C';
+                cpuEl.textContent = '48°C';
+                ramEl.textContent = '3.5 GB Libres';
+                ramBar.style.width = '70%';
+                badge.textContent = 'PERFIL: EQUILIBRADO INTELIGENTE';
+            } else {
+                btn.classList.add('bg-neon-green');
+                fpsEl.textContent = '165';
+                gpuEl.textContent = '58°C';
+                cpuEl.textContent = '51°C';
+                ramEl.textContent = '4.2 GB Libres';
+                ramBar.style.width = '85%';
+                badge.textContent = 'PERFIL: OVERCLOCK SEGURO + IA';
+            }
+        }
+
+        function filterMockupGames(store) {
+            document.querySelectorAll('.mockup-filter').forEach(el => {
+                el.classList.remove('bg-space-800', 'text-white');
+                el.classList.add('text-slate-400');
+            });
+            event.currentTarget.classList.add('bg-space-800', 'text-white');
+            event.currentTarget.classList.remove('text-slate-400');
+
+            document.querySelectorAll('.game-card').forEach(card => {
+                if (store === 'all' || card.dataset.store === store) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function launchGameDemo(gameName) {
+            showToast(`Lanzando ${gameName}`, 'Game Boost AI activado: 4.2 GB RAM liberados y overlay listo.');
+        }
+
+        // 5. Simulador Interactivo de Rendimiento & Canvas Frametime
+        let isPrimeActive = true;
+        const benchmarkData = {
+            cyber: { primeFps: 158, normalFps: 114, primeLow: 134, normalLow: 76, primeLat: 6.2, normalLat: 14.8 },
+            competitive: { primeFps: 295, normalFps: 215, primeLow: 260, normalLow: 148, primeLat: 3.1, normalLat: 8.9 },
+            openworld: { primeFps: 128, normalFps: 92, primeLow: 112, normalLow: 61, primeLat: 7.8, normalLat: 16.4 }
+        };
+
+        function togglePrimeSimulator() {
+            isPrimeActive = !isPrimeActive;
+            const btn = document.getElementById('prime-toggle-btn');
+            const knob = document.getElementById('prime-toggle-knob');
+            const statusLabel = document.getElementById('sim-status-label');
+            const statusSub = document.getElementById('sim-status-sub');
+            const dot = document.getElementById('canvas-indicator-dot');
+            const indText = document.getElementById('canvas-indicator-text');
+
+            if (isPrimeActive) {
+                btn.classList.remove('bg-space-700');
+                btn.classList.add('bg-neon-green');
+                knob.classList.add('translate-x-7');
+                statusLabel.textContent = 'MODO GAMEOS PRIME: ACTIVO';
+                statusLabel.className = 'font-display font-bold text-base text-neon-green';
+                statusSub.textContent = '48 procesos suspendidos • Prioridad CPU Alta';
+                dot.className = 'w-2 h-2 rounded-full bg-neon-green';
+                indText.textContent = 'FRAMETIME ESTABLE (6.3ms) — SIN STUTTERING';
+            } else {
+                btn.classList.remove('bg-neon-green');
+                btn.classList.add('bg-space-700');
+                knob.classList.remove('translate-x-7');
+                statusLabel.textContent = 'MODO NORMAL (SIN OPTIMIZAR)';
+                statusLabel.className = 'font-display font-bold text-base text-rose-400';
+                statusSub.textContent = 'Procesos en segundo plano activos • Picos de latencia';
+                dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+                indText.textContent = 'FRAMETIME IRREGULAR (14.8ms) — MICRO-TIRONES DETECTADOS';
+            }
+            updateBenchmark();
+        }
+
+        function updateBenchmark() {
+            const selected = document.getElementById('benchmark-game-select').value;
+            const data = benchmarkData[selected];
+
+            const fpsEl = document.getElementById('sim-fps-val');
+            const diffEl = document.getElementById('sim-fps-diff');
+            const lowEl = document.getElementById('sim-low-val');
+            const latEl = document.getElementById('sim-lat-val');
+
+            const gainPct = Math.round(((data.primeFps - data.normalFps) / data.normalFps) * 100);
+
+            document.getElementById('bar-prime-label').textContent = `${data.primeFps} FPS`;
+            document.getElementById('bar-normal-label').textContent = `${data.normalFps} FPS`;
+
+            if (isPrimeActive) {
+                fpsEl.textContent = data.primeFps;
+                fpsEl.className = 'font-display font-black text-3xl sm:text-4xl text-neon-green';
+                diffEl.textContent = `+${gainPct}%`;
+                diffEl.classList.remove('hidden');
+                lowEl.textContent = data.primeLow;
+                latEl.textContent = data.primeLat;
+            } else {
+                fpsEl.textContent = data.normalFps;
+                fpsEl.className = 'font-display font-black text-3xl sm:text-4xl text-slate-300';
+                diffEl.classList.add('hidden');
+                lowEl.textContent = data.normalLow;
+                latEl.textContent = data.normalLat;
+            }
+        }
+
+        // Animación de Línea de Frametime en Canvas Responsivo
+        const canvas = document.getElementById('frametime-canvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        let points = [];
+
+        function resizeCanvas() {
+            if (!canvas || !canvas.parentElement) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        function animateFrametime() {
+            if (!canvas || !ctx) return;
+            if (!canvas.width) resizeCanvas();
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // Generar nuevo punto según el modo activo
+            const baseHeight = isPrimeActive ? h * 0.65 : h * 0.42;
+            const jitter = isPrimeActive 
+                ? (Math.random() - 0.5) * 4 
+                : (Math.random() > 0.85 ? (Math.random() - 0.5) * 65 : (Math.random() - 0.5) * 18);
+
+            points.push(baseHeight + jitter);
+            if (points.length > Math.floor(w / 4)) {
+                points.shift();
+            }
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Cuadrícula sutil interna
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+            ctx.lineWidth = 1;
+            for (let y = 30; y < h; y += 35) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+            }
+
+            // Dibujar onda de frametime
+            ctx.beginPath();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = isPrimeActive ? '#00ff88' : '#fb7185';
+
+            for (let i = 0; i < points.length; i++) {
+                const x = i * 4;
+                const y = Math.max(25, Math.min(h - 15, points[i]));
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            requestAnimationFrame(animateFrametime);
+        }
+
+        window.onload = function() {
+            resizeCanvas();
+            animateFrametime();
+        };
+    </script>
+</body>
+</html>
