@@ -323,7 +323,7 @@
                                                 <p class="text-xs text-neon-green font-mono mt-0.5">Est. 142 FPS • Latencia 4.1ms</p>
                                             </div>
                                         </div>
-                                        <button onclick="launchGameDemo('Cyber-Runner 2099')" class="p-3 rounded-xl bg-neon-cyan text-space-950 hover:scale-105 transition-transform cursor-pointer" title="Jugar Ahora">
+                                        <button onclick="launchGameDemo('Valkyrie Protocol')" class="p-3 rounded-xl bg-neon-cyan text-space-950 hover:scale-105 transition-transform cursor-pointer" title="Jugar Ahora">
                                             <i data-lucide="play" class="w-4 h-4 fill-current"></i>
                                         </button>
                                     </div>
@@ -374,7 +374,7 @@
                                                 <p class="text-xs text-neon-green font-mono mt-0.5">Est. 195 FPS • 0% Stuttering</p>
                                             </div>
                                         </div>
-                                        <button onclick="launchGameDemo('Valkyrie Protocol')" class="p-3 rounded-xl bg-neon-cyan text-space-950 hover:scale-105 transition-transform cursor-pointer" title="Jugar Ahora">
+                                        <button onclick="launchGameDemo('Valkyrie Protocol')" class="p-transition-transform cursor-pointer" title="Jugar Ahora">
                                             <i data-lucide="play" class="w-4 h-4 fill-current"></i>
                                         </button>
                                     </div>
@@ -869,7 +869,7 @@
         // =========================================================================
         const DOWNLOAD_LINKS = {
             own: 'https://gameosprimelauncher.com/downloads/GameOSPrime.exe',
-            github: 'https://github.com/tu-usuario/gameos-prime-launcher/releases/latest',
+            github: 'https://github.com/soportegameoslauncher-eng/gameos-prime-web',
             google: 'https://drive.google.com/file/d/REEMPLAZAR_CON_TU_ID_DE_ARCHIVO/view?usp=sharing'
         };
 
@@ -1103,8 +1103,7 @@
             }
             ctx.stroke();
 
-            requestAnimationFrame(animateFrametime);
-        }
+            requestAnimationFrame(animateFrametime);}
 
         window.onload = function() {
             resizeCanvas();
